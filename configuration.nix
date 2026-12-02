@@ -23,20 +23,14 @@
   # Enable the GNOME Desktop Environment.
   # services.displayManager.gdm.enable = true;
 
-  services.greetd = {
-      enable = true;
-      settings = {
-          default_session = {
-              # command = "${config.programs.niri.package}/bin/niri-session";
-              # command = "${pkgs.niri}/bin/niri --session";
-              command = "${pkgs.coreutils}/bin/env XKB_DEFAULT_LAYOUT=no ${pkgs.cage}/bin/cage -s -- ${pkgs.noctalia-greeter}/bin/noctalia-greeter";
-              user = "greeter";
-            };
-        };
-    };
+ # Remember to run chmod o+x /home/emil /home/emil/dotfiles /home/emil/dotfiles/noctalia-greeter (or config wont work)
+services.displayManager.noctalia-greeter.enable = true;
+systemd.tmpfiles.rules = [
+    "L+ /var/lib/noctalia-greeter/greeter.toml - - - - /home/emil/dotfiles/noctalia-greeter/sync.toml"
+];
 
 programs.niri.enable = true;
-services.desktopManager.gnome.enable = true;
+# services.desktopManager.gnome.enable = true;
 systemd.user.services.niri.enableDefaultPath = false;
 
   # Configure keymap in X11
@@ -48,6 +42,7 @@ systemd.user.services.niri.enableDefaultPath = false;
   # Configure console keymap
   console.keyMap = "no";
 
+  security.polkit.enable = true;
   # Enable CUPS to print documents.
   services.printing.enable = true;
 
@@ -91,11 +86,9 @@ systemd.user.services.niri.enableDefaultPath = false;
   # List packages installed in system profile.
   # You can use https://search.nixos.org/ to find more packages (and options).
   environment.systemPackages = with pkgs; [
-     vim
      wezterm
      btop
      neovim
-     niri
      wget
    ];
 

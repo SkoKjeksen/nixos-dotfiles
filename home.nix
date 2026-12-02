@@ -2,15 +2,17 @@
 { config, pkgs, inputs, ... }:
 
 let
-  dotfiles = "${config.home.homeDirectory}/nixos-dotfiles/config";
+  dotfiles = "${config.home.homeDirectory}/dotfiles";
   create_symlink = path: config.lib.file.mkOutOfStoreSymlink path;
 
   configs = {
     nvim = "nvim";
     niri = "niri";
     wezterm = "wezterm";
-    rofi = "rofi";
+    # rofi = "rofi";
     noctalia = "noctalia";
+    clangd = "clangd";
+    tmux = "tmux";
 };
 in
 {
@@ -24,11 +26,8 @@ in
 
   programs.noctalia.enable = true;
   # Applications
-  programs.swaylock.enable = true;
 
   # Services
-  services.swayidle.enable = true;
-  services.polkit-gnome.enable = true;
 
 programs.zsh = {
   enable = true;
