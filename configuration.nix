@@ -47,13 +47,12 @@ services.displayManager.noctalia-greeter = {
 	appearance = {
 	    scheme = "Gruvbox";
 	    theme_mode = "dark";
+	    hide_logo = true;
+	    wallpaper ="walls/octopus.jpg";
 	};
-    keyboard_layout = "no";
+    keyboard.layout = "no";
     };
 };
-systemd.tmpfiles.rules = [
-    "L+ /var/lib/noctalia-greeter/greeter.toml - - - - /home/emil/dotfiles/noctalia-greeter/sync.toml"
-];
 
 programs.niri.enable = true;
 # services.desktopManager.gnome.enable = true;
