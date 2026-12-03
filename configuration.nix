@@ -5,6 +5,20 @@
   # Use the systemd-boot EFI boot loader.
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
+  boot = {
+    plymouth = {
+	enable = true;
+	theme = "bgrt";
+    };
+    consoleLogLevel = 0;
+    initrd.verbose = false;
+
+    kernelParams = [
+	"quiet"
+	"splash"
+	"udev.log_level=3"
+    ];
+  };
 
   # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
 
