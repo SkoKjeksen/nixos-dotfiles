@@ -11,6 +11,7 @@ let
     wezterm = "wezterm";
     # rofi = "rofi";
     noctalia = "noctalia";
+    noctalia-greeter = "noctalia-greeter";
     clangd = "clangd";
     tmux = "tmux";
 };
@@ -111,6 +112,7 @@ gtk = {
     thunar
     spotify
     discord
+    yazi
 
     zsh-powerlevel10k
     meslo-lgs-nf

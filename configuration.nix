@@ -1,4 +1,4 @@
-{ config, pkgs, lib, ... }:
+{ config, pkgs, lib, inputs, ... }:
 
 {
 
@@ -13,6 +13,9 @@
   #Open ports for spotify
   networking.firewall.allowedTCPPorts = [ 57621 ];
   networking.firewall.allowedUDPPorts = [ 5353 ];
+
+
+ imports = [inputs.noctalia-greeter.nixosModules.default ];
 
   # Set your time zone.
   time.timeZone = "Europe/Oslo";
