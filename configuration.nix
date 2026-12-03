@@ -41,7 +41,16 @@
   # services.displayManager.gdm.enable = true;
 
  # Remember to run chmod o+x /home/emil /home/emil/dotfiles /home/emil/dotfiles/noctalia-greeter (or config wont work)
-services.displayManager.noctalia-greeter.enable = true;
+services.displayManager.noctalia-greeter = {
+    enable = true;
+    settings = {
+	appearance = {
+	    scheme = "Gruvbox";
+	    theme_mode = "dark";
+	};
+    keyboard_layout = "no";
+    };
+};
 systemd.tmpfiles.rules = [
     "L+ /var/lib/noctalia-greeter/greeter.toml - - - - /home/emil/dotfiles/noctalia-greeter/sync.toml"
 ];

@@ -11,7 +11,7 @@ let
     wezterm = "wezterm";
     # rofi = "rofi";
     noctalia = "noctalia";
-    noctalia-greeter = "noctalia-greeter";
+    # noctalia-greeter = "noctalia-greeter";
     clangd = "clangd";
     tmux = "tmux";
 };
