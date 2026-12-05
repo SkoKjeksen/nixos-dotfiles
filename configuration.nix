@@ -41,17 +41,47 @@
   # services.displayManager.gdm.enable = true;
 
  # Remember to run chmod o+x /home/emil /home/emil/dotfiles /home/emil/dotfiles/noctalia-greeter (or config wont work)
+services.accounts-daemon.enable = true;
+fonts.packages = with pkgs; [
+  nerd-fonts.jetbrains-mono
+  (google-fonts.override { fonts = [ "KaushanScript" ]; })
+];
 services.displayManager.noctalia-greeter = {
-    enable = true;
-    settings = {
-	appearance = {
-	    scheme = "Gruvbox";
-	    theme_mode = "dark";
-	    hide_logo = true;
-	    wallpaper ="walls/octopus.jpg";
-	};
-    keyboard.layout = "no";
+  enable = true;
+  passwordless-sync-users = [ "emil" ];
+
+  settings = {
+    appearance = {
+      scheme = "Synced";
+      theme_mode = "dark";
+      font_family = "Kaushan Script";
+      hide_logo = true;
+      wallpaper = {
+        path = "${./walls/octopus.jpg}";
+        fill_mode = "crop";
+        blur = 0.02;
+        tint = 0.15;
+      };
     };
+
+    keyboard = {
+      layout = "no";
+      numlock = true;
+    };
+
+    clock = {
+      enabled = true;
+      position = "top-center";
+      time_format = "%H:%M";
+      date_format = "%A, %d %B";
+      time_font_size = 84;
+      date_font_size = 34;
+    };
+
+    output = {
+      scale = 1.0;
+    };
+  };
 };
 
 programs.niri.enable = true;
@@ -117,9 +147,7 @@ systemd.user.services.niri.enableDefaultPath = false;
      wget
    ];
 
-   fonts.packages = with pkgs; [
-   	nerd-fonts.jetbrains-mono
-];
+
 
 nix.settings.experimental-features = [ "nix-command" "flakes"];
 
